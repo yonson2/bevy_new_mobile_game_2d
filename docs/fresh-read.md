@@ -23,6 +23,7 @@ the reader reports on. The reader may read any other tracked file for context.
 | intake | `docs/fresh-read/intake.md` | the intake issue file (its goal-clause map); `issues/README.md` (Milestone goals); `docs/game.md`; the issue files that the intake filed or edited, and the others that its map names | Does each goal clause have an issue, and can each issue be done without a guess? | after the map, before the ask step |
 | diff | `docs/fresh-read/diff.md` | `target/fresh-read/<NNN>.issue.md`; `target/fresh-read/<NNN>.diff` | Does the change do the issue, and only the issue, inside the rules? | after `just check` passes and the paths are staged, before the close |
 | consolidation | `docs/fresh-read/consolidation.md` | `target/fresh-read/<NNN>.issue.md`; `target/fresh-read/<NNN>.diff`; `target/fresh-read/<NNN>.milestone.diff`; the live docs; the milestone's done issue files | Where do the docs and the code disagree, does this change add a feature or break an invariant, and do the milestone's rejections and self-reads hold? | after the consolidation's own pass, before the close and the merge |
+| style | `docs/fresh-read/style.md` | one style doc | How would you make `<subject>` from this doc alone, and where did you have to guess? | after the style doc is written, before the assets go into the game |
 
 Which issue gets which point:
 
@@ -32,8 +33,8 @@ Which issue gets which point:
 | [001] | pitch 1 and pitch 2 |
 | an issue whose title starts with `Intake:` | intake |
 | an issue whose title starts with `Consolidation:` | consolidation |
-| [009] | style, one read for each doc: `docs/art-style.md`, `docs/ui-style.md` |
-| [010] | style, for `docs/audio-style.md` |
+| [009] | style, one read for each doc: `docs/art-style.md`, `docs/ui-style.md`; then diff |
+| [010] | style, for `docs/audio-style.md`; then diff |
 | any other issue | diff |
 
 ## The inputs of a diff read

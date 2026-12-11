@@ -2,6 +2,7 @@
 
 Every closed issue, newest first. `tools/issues.py` writes this file.
 
+- [022] M2: The style read (2026-12-11)
 - [021] M2: The consolidation read (2026-12-11)
 - [020] M2: The intake read (2026-12-11)
 - [019] M2: Fresh reads at the pitch (2026-12-11)

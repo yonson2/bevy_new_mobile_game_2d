@@ -257,8 +257,8 @@ Which issue gets which point:
 | [001] | pitch 1 and pitch 2 |
 | an issue whose title starts with `Intake:` | intake |
 | an issue whose title starts with `Consolidation:` | consolidation |
-| [009] | style, one read for each doc: `docs/art-style.md`, `docs/ui-style.md` |
-| [010] | style, for `docs/audio-style.md` |
+| [009] | style, one read for each doc: `docs/art-style.md`, `docs/ui-style.md`; then diff |
+| [010] | style, for `docs/audio-style.md`; then diff |
 | any other issue | diff |
 
 The style read does not judge the look or the sound. The reader's list of guesses is the
@@ -1210,14 +1210,20 @@ row; `just check` passes. The read itself runs for real in meta [024].
 3.  **`issues/open/009-gate-the-look.md`**: a new step 5 after step 4: "5. The fresh read
     style (`docs/fresh-read.md`): one read for `docs/art-style.md` with a subject that
     the pilot did not make, and one for `docs/ui-style.md` with a UI element that the
-    pilot did not make. Each guess is a Major finding: fix the doc." Step 5 becomes 6.
+    pilot did not make. Each guess is a Major finding: fix the doc. A fix that is a
+    choice of the look is an owner question, asked before step 6." Step 5 becomes 6. A
+    new last step 7: "The diff read (`docs/fresh-read.md`) of the change." Verification
+    gets "Notes have two `fresh read style` lines and a `fresh read diff` line".
 4.  **`issues/open/010-gate-the-sound.md`**: a new step 4 after step 3: "4. The fresh read
     style (`docs/fresh-read.md`) for `docs/audio-style.md`, with a sound that the takes did
-    not make. Each guess is a Major finding: fix the doc." Step 4 becomes 5.
+    not make. Each guess is a Major finding: fix the doc. A fix that is a choice of the
+    sound is an owner question, asked before step 5." Step 4 becomes 5. A new last step
+    6: "The diff read (`docs/fresh-read.md`) of the change." Verification gets "Notes
+    have a `fresh read style` line and a `fresh read diff` line".
 
 **Verification:** `grep -c "fresh read style" issues/open/009-gate-the-look.md
-issues/open/010-gate-the-sound.md` prints 1 for each;
-`grep -n "docs/fresh-read/style.md" docs/fresh-read.md` finds the row; `just check`
+issues/open/010-gate-the-sound.md` prints 2 for each (the step and the Verification
+line); `grep -n "docs/fresh-read/style.md" docs/fresh-read.md` finds the row; `just check`
 passes. No test run
 reaches [009] or [010], so the style read is not tried in a run (recorded as not
 verified).

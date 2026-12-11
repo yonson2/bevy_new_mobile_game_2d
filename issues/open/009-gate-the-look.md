@@ -22,11 +22,17 @@ style is the owner's decision, made on real candidates.
    and shading rules, the prompts and settings that worked, the style reference files,
    and what failed. Write `docs/ui-style.md`: the palette in `src/theme/palette.rs`, the
    font, the button and panel language.
-5. Put the approved pilot assets in the game with their ledger rows.
+5. The fresh read style (`docs/fresh-read.md`): one read for `docs/art-style.md` with a
+   subject that the pilot did not make, and one for `docs/ui-style.md` with a UI element
+   that the pilot did not make. Each guess is a Major finding: fix the doc. A fix that is
+   a choice of the look is an owner question, asked before step 6.
+6. Put the approved pilot assets in the game with their ledger rows.
+7. The diff read (`docs/fresh-read.md`) of the change.
 
 ## Verification
 The owner's verdicts are in Notes; `docs/art-style.md` and `docs/ui-style.md` exist;
-a shot of the game shows the pilot assets; `tools/ledger.py check` passes.
+a shot of the game shows the pilot assets; `tools/ledger.py check` passes; Notes have
+two `fresh read style` lines and a `fresh read diff` line.
 
 ## Notes
 -
