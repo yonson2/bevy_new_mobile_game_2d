@@ -3,7 +3,7 @@
 This repository is the template itself.
 
 - Repository: https://github.com/yonson2/bevy_new_mobile_game_2d
-- Version: 2026.12.3
+- Version: 2026.12.4
 
 In a game made from it, issue [002] replaces the rest of this file with the game's
 origin and keeps the two lines above. A game made with "Use this template" has no git
@@ -21,11 +21,12 @@ each on its own branch from `develop` (`meta/issues/README.md` lists them). Do t
 - a new model investigation (`docs/research/models.md`);
 - what the games learned: a pattern or a fix that three games needed belongs here.
 
-Each meta milestone merges into `develop`. One that changes a file outside `meta/` also
-raises the version (year.month.count) once, in its consolidation; then
-`meta/release.sh` gives `main` a release: `develop`'s files without `meta/`, one commit
-on the last release, tagged with the version. The owner pushes `develop`, `main` and the
-tag. A meta milestone that changes only `meta/` makes no release.
+Each meta milestone merges into `develop`. In its consolidation, if `git diff --quiet
+main HEAD -- . ':!meta'` fails (the milestone or a pull request merged into `develop`
+changed a file outside `meta/`), it raises the version (year.month.count) once; after
+the merge, `meta/release.sh` gives `main` a release: `develop`'s files without `meta/`,
+one commit on the last release, tagged with the version. The owner pushes `develop`,
+`main` and the tag. Otherwise the milestone makes no release.
 
 ## Adopting fresh reads in a game made before 2026.12.3
 
@@ -57,3 +58,14 @@ To undo it, undo each item.
 - `docs/dev-harness.md`: a shot needs the GPU, and what to do when a sandbox hides it.
 - [001] asks its open questions first, with no options
   (`issues/open/001-gate-the-game.md`). A game made before has done [001].
+
+## Other changes in 2026.12.4
+
+- `main` holds only releases and has no `meta/`: the template's work happens on
+  `develop`, and `meta/release.sh` there builds each release (`README.md`,
+  "Contribute").
+- [002] no longer deletes `meta/` (`issues/open/002-make-the-template-yours.md`). A game
+  made before has done [002].
+- `tools/check-repo.sh` checks `issues` and each `*/issues` tracker;
+  `tools/check-docs.py` checks no `meta/` path; `tools/issues.py` has `--base BRANCH`
+  for `fresh`; CI runs on `develop` too.

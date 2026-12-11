@@ -11,9 +11,10 @@ fresh N`. The board of this tracker: `cd tracker && ISSUES_DIR=meta/issues npm r
 For meta work, this replaces the merge into `main` in hard rule 2 of `AGENTS.md` and in
 the consolidation rule of `issues/README.md`, and `main` in `docs/fresh-read.md` and
 `docs/fresh-read/consolidation.md` reads as `develop`: a meta milestone's branch starts
-from `develop` and merges into it (`--no-ff`). A meta milestone that changes a file
-outside `meta/` raises the version once, in its consolidation (`docs/template.md`), and
-ends with `meta/release.sh` on `develop`; one that changes only `meta/` does neither.
+from `develop` and merges into it (`--no-ff`). A meta milestone whose consolidation
+finds files outside `meta/` that differ from `main`'s raises the version once there and
+ends with `meta/release.sh` on `develop` (`docs/template.md` has the test); otherwise it
+does neither.
 The owner pushes `develop`; after a release, also `main` and the tag.
 
 <!-- issues:next -->
@@ -28,7 +29,6 @@ Next ID: 030
 ## Open (priority order)
 
 <!-- issues:open -->
-- [029] M3: Consolidation: M3, the release
 <!-- /issues:open -->
 
 ## Milestones
@@ -37,7 +37,7 @@ Next ID: 030
 - [x] M0 Template v1
 - [x] M1 Upkeep
 - [x] M2 Fresh reads
-- [ ] M3 Release branch
+- [x] M3 Release branch
 <!-- /issues:milestones -->
 
 ## Milestone goals

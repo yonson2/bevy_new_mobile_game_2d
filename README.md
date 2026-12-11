@@ -78,7 +78,7 @@ just board                         # the tracker as a web page
 
 Work on `develop` and send pull requests to it. `main` holds only the releases:
 `meta/release.sh` builds each one from `develop` without `meta/`, the template's own
-work log.
+files.
 
 ## Licence
 
