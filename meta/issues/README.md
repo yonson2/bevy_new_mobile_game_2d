@@ -19,7 +19,6 @@ Next ID: 025
 ## Open (priority order)
 
 <!-- issues:open -->
-- [020] M2: The intake read
 - [021] M2: The consolidation read
 - [022] M2: The style read
 - [023] M2: Test run: Claude Code, Codex and omp in scratch clones

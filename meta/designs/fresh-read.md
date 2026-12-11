@@ -244,7 +244,7 @@ reader reports on. The reader may read any other tracked file for context.
 |---|---|---|---|---|
 | pitch 1 | `docs/fresh-read/pitch.md` | the [001] issue file | What is missing, unclear or in conflict in the answers to the open questions? | after [001] part A, before part B |
 | pitch 2 | `docs/fresh-read/pitch.md` | `docs/game.md`; `issues/README.md` (Milestones, Milestone goals); the [001] issue file; the issue files that [001] made or edited | Can each milestone be built from this without a guess, and does `docs/game.md` say what the answers say? | after part C writes the docs and the issues, before the approval |
-| intake | `docs/fresh-read/intake.md` | the intake issue file (its goal-clause map); `issues/README.md` (Milestone goals); `docs/game.md`; the filed issue files | Does each goal clause have an issue, and can each issue be done without a guess? | after the map, before the ask step |
+| intake | `docs/fresh-read/intake.md` | the intake issue file (its goal-clause map); `issues/README.md` (Milestone goals); `docs/game.md`; the issue files that the intake filed or edited, and the others that its map names | Does each goal clause have an issue, and can each issue be done without a guess? | after the map, before the ask step |
 | diff | `docs/fresh-read/diff.md` | `target/fresh-read/<NNN>.issue.md`; `target/fresh-read/<NNN>.diff` | Does the change do the issue, and only the issue, inside the rules? | after `just check` passes and the paths are staged, before the close |
 | consolidation | `docs/fresh-read/consolidation.md` | `target/fresh-read/<NNN>.issue.md`; `<NNN>.diff`; `<NNN>.milestone.diff`; the live docs; the milestone's done issue files | Where do the docs and the code disagree, and does this change add a feature or break an invariant? | after the consolidation's own pass, before the close and the merge |
 | style | `docs/fresh-read/style.md` | one style doc | How would you make `<subject>` from this doc alone, and where did you have to guess? | after the style doc is written, before the assets go into the game |
@@ -1164,7 +1164,8 @@ Verification line; `grep -c "docs/fresh-read/pitch.md" docs/fresh-read.md` print
     "4. The fresh read intake (`docs/fresh-read.md`) of the map and the filed issues;
     apply the fixes. Its owner questions join step 5." Steps 4 to 6 become 5 to 7.
 4.  **`issues/README.md`**, the intake bullet: "files the issues that reach the goal" gets
-    ", has a fresh reader check them (`docs/fresh-read.md`)".
+    ", has a fresh reader check them (`docs/fresh-read.md`)", and the steps follow
+    [004]'s order: the read, the ask, the order.
 
 **Verification:** `grep -n "fresh read intake" issues/open/004-intake-m1-greybox-loop.md`
 finds the step; `grep -n "fresh reader" issues/README.md` finds the intake clause;

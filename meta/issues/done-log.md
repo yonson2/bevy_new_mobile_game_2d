@@ -2,6 +2,7 @@
 
 Every closed issue, newest first. `tools/issues.py` writes this file.
 
+- [020] M2: The intake read (2026-12-11)
 - [019] M2: Fresh reads at the pitch (2026-12-11)
 - [018] M2: Fresh reads: the procedure, the diff read, the close check (2026-12-11)
 - [017] M2: The interview: open questions first (2026-12-11)

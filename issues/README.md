@@ -18,10 +18,11 @@ it). Leave the rest to the tool.
 - **Every issue that is not owner-run gets a fresh read** at its point
   (`docs/fresh-read.md`). `just issue close` refuses an issue without its record line.
 - **Every milestone starts with its intake.** The intake reads the milestone's goal and
-  the design, files the issues that reach the goal, orders them, and asks the owner what
-  only the owner can answer. No other issue of a milestone starts before its intake is
-  done. It starts the milestone's branch (`git switch -c m1`), and it depends on the
-  consolidation of the milestone before it.
+  the design, files the issues that reach the goal, has a fresh reader check them
+  (`docs/fresh-read.md`), asks the owner what only the owner can answer, and orders
+  them. No other issue of a milestone starts before its intake is done. It starts the
+  milestone's branch (`git switch -c m1`), and it depends on the consolidation of the
+  milestone before it.
 - **Every milestone ends with its consolidation.** A pass over what the milestone added:
   remove duplicates, apply the project's patterns, make the code easy to read, measure the
   performance, bring the docs up to date. It adds no feature. It merges the branch into
