@@ -13,7 +13,8 @@
   issues.py sync               write the index and the done log again
   issues.py check              fail on a bad issue file or an index out of date (CI)
 
-`--dir DIR` picks another tracker (default `issues`). An issue is a file
+`--dir DIR` picks another tracker (default `issues`). `--base BRANCH` is the branch that
+`fresh` measures from (default `main`). An issue is a file
 `<status>/NNN-kebab-title.md` made from `TEMPLATE.md`. `README.md` keeps by hand the
 order of its Open list, the milestone names and their goals; this tool writes the
 blocks between `<!-- issues:NAME -->` markers and `done-log.md`.
@@ -259,12 +260,12 @@ def owner_only(text):
     return head + notes + "".join(f"{line}\n" for line in keep)
 
 
-def fresh(root, issue_id):
+def fresh(root, issue_id, branch):
     """Writes the inputs of a diff or consolidation read to target/fresh-read/."""
     issue = find(root, issue_id, ("active",))
-    if not git("rev-parse", "--verify", "-q", "main", test=True):
-        sys.exit("no branch main: the base is searched in main..HEAD")
-    log = git("log", "--reverse", "--format=%H %s", "main..HEAD").splitlines()
+    if not git("rev-parse", "--verify", "-q", branch, test=True):
+        sys.exit(f"no branch {branch}: the base is searched in {branch}..HEAD")
+    log = git("log", "--reverse", "--format=%H %s", f"{branch}..HEAD").splitlines()
     wip = [sha for sha, _, subject in (c.partition(" ") for c in log)
            if subject.startswith(f"[{issue.id}] wip:")]
     base = git("rev-parse", f"{wip[0]}^").strip() if wip else "HEAD"
@@ -288,7 +289,7 @@ def fresh(root, issue_id):
     else:
         files[f"{issue.id}.issue.md"] = owner_only(issue.text)
     if issue.title.startswith("Consolidation:"):
-        fork = git("merge-base", "main", "HEAD").strip()
+        fork = git("merge-base", branch, "HEAD").strip()
         files[f"{issue.id}.milestone.diff"] = git(*diff, "--cached", "-D", fork, "--", ".", *skip)
     out = pathlib.Path("target/fresh-read")
     out.mkdir(parents=True, exist_ok=True)
@@ -330,6 +331,7 @@ def new(root, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--dir", default="issues", help="the tracker's folder")
+    parser.add_argument("--base", default="main", help="the branch that fresh measures from")
     commands = parser.add_subparsers(dest="command", required=True)
     add = commands.add_parser("new")
     add.add_argument("title")
@@ -351,7 +353,7 @@ def main():
     elif args.command == "start":
         move(root, find(root, args.id, ("open",)), "active")
     elif args.command == "fresh":
-        fresh(root, args.id)
+        fresh(root, args.id, args.base)
     elif args.command == "close":
         issue = find(root, args.id, ("open", "active"))
         if not issue.owner_run and not RECORD.search(issue.notes()):

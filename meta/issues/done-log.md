@@ -2,6 +2,10 @@
 
 Every closed issue, newest first. `tools/issues.py` writes this file.
 
+- [029] M3: Consolidation: M3, the release (2026-12-11)
+- [028] M3: The release script and the develop branch (2026-12-11)
+- [027] M3: Main without meta (2026-12-11)
+- [026] M3: Intake: M3 Release branch (2026-12-11)
 - [025] M2: Check runs make no sound (2026-12-11)
 - [024] M2: Consolidation: M2, the release (2026-12-11)
 - [023] M2: Test run: Claude Code, Codex and omp in scratch clones (2026-12-11)

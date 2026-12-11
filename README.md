@@ -14,8 +14,8 @@ needs and what an agent needs to work alone between your decisions.
    gh repo create my-game --template yonson2/bevy_new_mobile_game_2d --private --clone
    ```
 
-   "Use this template" on GitHub does the same. The game starts with one commit and no
-   link to the template's history: it owns its copy.
+   "Use this template" on GitHub does the same; leave "Include all branches" off. The game
+   starts with one commit and no link to the template's history: it owns its copy.
 2. Start your agent in the folder. `AGENTS.md` sends it to issue [001], `Gate: the game`:
    it asks you open questions first (the pitch, the player, the pillars, the scope), then
    the concrete choices with options (the name, pixel art or not, the platforms, money).
@@ -73,6 +73,12 @@ just board                         # the tracker as a web page
 - `ARCHITECTURE.md`: how the code is built.
 - `issues/README.md`: the tracker and the milestones.
 - `docs/`: the dev harness, rendering, phones, assets, the model investigation.
+
+## Contribute
+
+Work on `develop` and send pull requests to it. `main` holds only the releases:
+`meta/release.sh` builds each one from `develop` without `meta/`, the template's own
+files.
 
 ## Licence
 
