@@ -18,7 +18,7 @@ does neither.
 The owner pushes `develop`; after a release, also `main` and the tag.
 
 <!-- issues:next -->
-Next ID: 030
+Next ID: 033
 <!-- /issues:next -->
 
 ## Active
@@ -29,6 +29,8 @@ Next ID: 030
 ## Open (priority order)
 
 <!-- issues:open -->
+- [031] M4: README badges
+- [032] M4: Consolidation: M4, the release
 <!-- /issues:open -->
 
 ## Milestones
@@ -38,6 +40,7 @@ Next ID: 030
 - [x] M1 Upkeep
 - [x] M2 Fresh reads
 - [x] M3 Release branch
+- [ ] M4 README badges
 <!-- /issues:milestones -->
 
 ## Milestone goals
@@ -52,3 +55,6 @@ Next ID: 030
 - **M3 Release branch:** the template's work happens on `develop`; `main` holds only
   releases, without `meta/`, so a game made from the template gets only what makes a
   game.
+- **M4 README badges:** the template's README shows whether CI passes on `main`, the
+  template version, the Bevy version and the licence; no badge needs a secret, and a
+  game's [002] drops them with the template's README.
