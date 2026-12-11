@@ -21,9 +21,9 @@ A pass over everything M1 added. No new feature.
    is over budget or file it.
 5. Tests: the rules that are easy to break have a test.
 6. Docs: `ARCHITECTURE.md`'s code map, `AGENTS.md`, `docs/` say what the code now does.
-7. After steps 1 to 6 and any items of the issue's own: the fresh read consolidation
-   (`docs/fresh-read.md`): `just check`, stage, `just issue fresh N`, the read with its
-   guard, the fixes, stage again; the Notes with the record line.
+7. After steps 1 to 6 and any items of the issue's own but the merge: the fresh read
+   consolidation (`docs/fresh-read.md`): `just check`, stage, `just issue fresh N`, the
+   read with its guard, the fixes, stage again; the Notes with the record line.
 8. Close the milestone: `just check`, merge the branch into `main`
    (`git switch main && git merge --no-ff m1`). The owner pushes.
 

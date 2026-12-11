@@ -1303,7 +1303,8 @@ Notes have a `fresh read diff` line.
         and the reads work only together, so a game takes the milestone as one change.
     -   The "Keeping the template current" paragraph: "milestone M1 Upkeep, branch `m1`"
         becomes "one meta milestone at a time, each on its own branch
-        (`meta/issues/README.md` lists them)".
+        (`meta/issues/README.md` lists them)". The version rule becomes "a meta
+        milestone raises the version once, in its consolidation".
     -   A new section, "Adopting fresh reads in a game made before <version>". Adopt
         between two issues, with no issue active. Copy `docs/fresh-read.md` and
         `docs/fresh-read/`. Add the `fresh` command and the `close` check to
@@ -1314,8 +1315,8 @@ Notes have a `fresh read diff` line.
     -   After it, "Other changes in <version>": the [023] fixes (`tools/replay.sh`, the
         shot line in `docs/dev-harness.md`) and [025] (`audio::Silent` in `src/audio.rs`
         and `src/dev_tools.rs`, hard rule 7, the doc lines), each with its files.
-3.  **`README.md`**, after "You decide at the gates ...": "At fixed points (the pitch, the
-    start and end of each milestone, each issue, the style docs) a fresh read runs: a
+3.  **`README.md`**, after "You decide at the gates ...": "At fixed points (the pitch,
+    each intake and each consolidation, each issue, the style docs) a fresh read runs: a
     second agent with none of the conversation reads the agent's work
     (`docs/fresh-read.md`). You install nothing for it. Its questions for you wait until
     the agent next asks you something."

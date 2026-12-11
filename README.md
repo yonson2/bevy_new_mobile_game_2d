@@ -24,7 +24,10 @@ needs and what an agent needs to work alone between your decisions.
    first milestone with its intake.
 
 You decide at the gates, play the builds on your phone, judge art and sound on review
-pages, and push.
+pages, and push. At fixed points (the pitch, each intake and each consolidation, each
+issue, the style docs) a fresh read runs: a second agent with none of the conversation
+reads the agent's work (`docs/fresh-read.md`). You install nothing for it. Its questions
+for you wait until the agent next asks you something.
 
 ## What is in it
 

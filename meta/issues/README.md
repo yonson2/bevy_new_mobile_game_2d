@@ -19,7 +19,6 @@ Next ID: 026
 ## Open (priority order)
 
 <!-- issues:open -->
-- [024] M2: Consolidation: M2, the release
 <!-- /issues:open -->
 
 ## Milestones
@@ -27,7 +26,7 @@ Next ID: 026
 <!-- issues:milestones -->
 - [x] M0 Template v1
 - [x] M1 Upkeep
-- [ ] M2 Fresh reads
+- [x] M2 Fresh reads
 <!-- /issues:milestones -->
 
 ## Milestone goals
