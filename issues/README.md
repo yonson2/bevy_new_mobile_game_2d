@@ -9,9 +9,14 @@ it). Leave the rest to the tool.
 
 ## Rules
 
-- **One issue, one commit.** Start it (`just issue start N`), do the work, write its
-  Notes, close it (`just issue close N`), commit `[NNN] short summary`. An issue that
-  must stop before it is done stays active, with a commit `[NNN] wip: what is done`.
+- **One issue, one commit.** `just issue start N`; the work, with the issue's fresh read
+  at its point (`docs/fresh-read.md`); for a diff read: `just check`, stage explicit
+  paths, `just issue fresh N`, the read with its guard, the fixes, stage again; the
+  Notes with the record line; `just issue close N`; `just check`; one commit
+  `[NNN] short summary`. An issue that must stop before it is done stays active, with a
+  commit `[NNN] wip: what is done`.
+- **Every issue that is not owner-run gets a fresh read** at its point
+  (`docs/fresh-read.md`). `just issue close` refuses an issue without its record line.
 - **Every milestone starts with its intake.** The intake reads the milestone's goal and
   the design, files the issues that reach the goal, orders them, and asks the owner what
   only the owner can answer. No other issue of a milestone starts before its intake is
@@ -34,7 +39,7 @@ it). Leave the rest to the tool.
 - **Verification is a command or a picture**, not an opinion. An issue with no runnable
   Verification line is not ready to start.
 - **Notes are for the next session.** Decisions with their reason, dead ends, numbers.
-  Start each line with its date.
+  Start each line with its date. Record an owner decision as `- YYYY-MM-DD: owner: ..`.
 - A finding that is not this issue's work becomes a new issue, not a wider commit.
 
 <!-- issues:next -->

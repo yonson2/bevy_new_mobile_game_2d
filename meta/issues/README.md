@@ -5,6 +5,7 @@ template deletes `meta/` in its first issue and keeps its own tracker in `issues
 
 Same format and same tool as a game's tracker (`issues/README.md` has the rules):
 `python3 tools/issues.py --dir meta/issues <command>`.
+A meta issue's fresh read: `python3 tools/issues.py --dir meta/issues fresh N`.
 
 <!-- issues:next -->
 Next ID: 025
@@ -18,7 +19,6 @@ Next ID: 025
 ## Open (priority order)
 
 <!-- issues:open -->
-- [018] M2: Fresh reads: the procedure, the diff read, the close check
 - [019] M2: Fresh reads at the pitch
 - [020] M2: The intake read
 - [021] M2: The consolidation read

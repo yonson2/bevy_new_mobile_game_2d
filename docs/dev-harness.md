@@ -54,7 +54,8 @@ The hash must be the same at the three frame rates and equal its line in
 - The hash comes from `state_hash` (in `src/demo/` until M1 replaces the demo): it must cover everything that
   gameplay changes (positions by their bits, counters, the RNG state).
 - A change to the rules moves the hashes. Update `tools/replay-hashes.txt` in the same
-  commit and say why in the issue. A change that should not move them, and does, is a bug.
+  commit and say why in the issue's Approach. A change that should not move them, and
+  does, is a bug.
 - A difference between frame rates means gameplay depends on the frame: look for
   gameplay outside `FixedUpdate`, a missing order between two systems, or a reaction to a
   state change (it lands only with the next frame).

@@ -349,8 +349,8 @@ a game.
         hard rule or an invariant (a replay-hash change, for example) is explained in
         the issue's Approach, where the reader sees it, not only in Notes.
     -   An issue whose result is in its Notes (a gate, a check of the machine) changes no
-        file outside the tracker. For it, `<NNN>.issue.md` is the whole issue file,
-        because the Notes are the work to read.
+        file outside the tracker. For it, `<NNN>.issue.md` is the whole issue file, with
+        a first line that says so, because the Notes are the work to read.
     -   For a `Consolidation:` issue, also `<NNN>.milestone.diff`: the staged state
         against the point where the milestone branch left `main`.
     -   The diffs leave out `Cargo.lock` and the tracker's own output for this issue: the
@@ -936,11 +936,15 @@ meta [018] to [024] as open; `just check` passes.
         if there is no wip commit: exit 1, "nothing staged for [id]: stage its paths
            first, the tracker's README.md included"
         else: warn "nothing staged since HEAD; the diff holds the wip commits only"
+      every diff: --no-ext-diff --no-color (a user's diff.external must not change it)
+      warn with each path outside the tracker that is changed but not staged
+           (git diff --name-only) or new and not added (git ls-files --others)
       diff  = git diff --cached -D <base> -- . <skip>
       write out/<id>.diff
       if git diff --cached --quiet <base> -- . ':(exclude)<root>/' ':(exclude)Cargo.lock'
          succeeds (no change outside the tracker):
-        write out/<id>.issue.md: the whole issue file; print "the result is in Notes"
+        write out/<id>.issue.md: a first line that says "the result is in Notes", then
+              the whole issue file
       else:
         write out/<id>.issue.md: the issue text with ## Notes reduced to each entry
               that matches ^- \d{4}-\d\d-\d\d: owner: , with the lines after it that
