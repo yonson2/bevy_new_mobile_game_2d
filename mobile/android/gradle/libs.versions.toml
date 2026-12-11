@@ -1,8 +1,8 @@
 [versions]
-agp = "9.1.0"
-appcompat = "1.7.1"
+agp = "9.5.3"
+appcompat = "1.8.0"
 # Must match the `android-activity` crate in Cargo.lock (0.6.1 wants games-activity 4.x).
-gamesActivity = "4.4.0"
+gamesActivity = "4.4.2"
 
 [libraries]
 appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
