@@ -41,8 +41,10 @@ test, device, network, git-write or `just issue` command. Ask the owner nothing.
 6. **Assets.** Every file under `assets/` has a ledger row with its source and licence
    terms (`tools/ledger.py`). A file with unknown licence terms does not ship. A generated
    file keeps its sidecar JSON. The owner approves art and sound on a review page.
-7. **Check without a window.** Use `just shot`, the iOS simulator and the Android emulator
-   with `-no-window`. Never open a window or take the focus. Never touch the owner's phone
+7. **Check without a window or a sound.** Use `just shot`, the iOS simulator and the
+   Android emulator with `-no-window -no-audio`. A check makes no sound: shot and replay
+   runs and the simulator build insert `audio::Silent` at startup, and so does a new kind
+   of check run. Never open a window or take the focus. Never touch the owner's phone
    unless asked: set `ANDROID_SERIAL=emulator-5554` for every adb command.
 8. **The same run from a seed.** Gameplay runs in `FixedUpdate` with an explicit order;
    random numbers come from `GameRng` streams as `u64`; float math uses `bevy::math::ops`.

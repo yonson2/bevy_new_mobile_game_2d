@@ -36,7 +36,6 @@ use std::{
 use bevy::{
     app::ScheduleRunnerPlugin,
     asset::RenderAssetUsages,
-    audio::Volume,
     camera::{ImageRenderTarget, RenderTarget},
     ecs::schedule::{LogLevel, ScheduleBuildSettings},
     input::touch::{TouchInput, TouchPhase},
@@ -52,7 +51,7 @@ use bevy::{
 
 use crate::{
     AppSystems, PHONE,
-    audio::Sfx,
+    audio::{Sfx, Silent},
     canvas::{Canvas, ScreenCamera, Style, WorldCamera, ZOOM},
     haptics::Haptic,
     input::Gesture,
@@ -166,7 +165,7 @@ pub(super) fn plugin(app: &mut App) {
         return;
     };
     // The sounds start, and log it, but nobody hears them.
-    app.insert_resource(GlobalVolume::new(Volume::SILENT));
+    app.insert_resource(Silent);
     let size = std::env::var("GAME_SHOT_SIZE")
         .ok()
         .and_then(|s| {

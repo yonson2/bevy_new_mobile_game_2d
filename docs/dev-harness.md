@@ -45,8 +45,9 @@ adds it. A screen without a scene cannot be checked.
 
 A `dev_tools` build logs each `Screen` change, each gesture, each sound that starts, and
 a warning for each update over 16 ms: `slow update: <update> (frame <frame>)`. The update
-is the game's logic without the rendering. The Android emulator renders in software: its
-times say nothing about a phone.
+is the game's logic without the rendering. Shot and replay runs play no sound
+(`audio::Silent`): the `audio: .. starts` line is how a check hears one. The Android
+emulator renders in software: its times say nothing about a phone.
 
 ## The replay check
 

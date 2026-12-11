@@ -65,7 +65,7 @@ a folder's `mod.rs` adds its children. Nothing outside a module reaches into its
 | `input` | one touch or the mouse to `Gesture` messages (drag, flick, swipe, tap, double tap, long press) | `MessageReader<Gesture>` |
 | `canvas` | cameras, the canvas size for this screen, `Canvas::load` for images | the `Canvas` resource |
 | `rng` | `GameRng`: one seed, one stream for each purpose | `rng.stream(Stream::X)` |
-| `audio` | `Sfx` messages play sounds; the music follows the `Screen` | `MessageWriter<Sfx>` |
+| `audio` | `Sfx` messages play sounds; the music follows the `Screen`; `Silent` mutes a check run | `MessageWriter<Sfx>`; `insert_resource(Silent)` at startup |
 | `haptics` | `Haptic` messages (tick, pulse, rumble) | `MessageWriter<Haptic>` |
 | `save` | `Save` resource; a change writes the file at the frame's end | `ResMut<Save>` |
 | `platform` | `SafeArea`; `InSafeArea` / `InSafeTop` pad a UI node | components |

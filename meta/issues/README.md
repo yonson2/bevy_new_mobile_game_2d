@@ -19,7 +19,6 @@ Next ID: 026
 ## Open (priority order)
 
 <!-- issues:open -->
-- [025] M2: Check runs make no sound
 - [024] M2: Consolidation: M2, the release
 <!-- /issues:open -->
 
