@@ -3,8 +3,13 @@
 
   issues.py new "Title" -m M1 [-d 003,005] [--gate] [--owner-run] [--top]
   issues.py start NNN          open/ -> active/
+  issues.py fresh NNN          writes a fresh read's inputs to target/fresh-read/:
+                               the diff, the issue without the agent's own Notes, and
+                               for a consolidation the milestone's diff (docs/fresh-read.md)
   issues.py close NNN          -> done/, sets Closed, adds the done-log line, raises
-                               the version in Cargo.toml (the game's tracker only)
+                               the version in Cargo.toml (the game's tracker only).
+                               Refuses an issue that is not owner-run and has no
+                               fresh-read line in its Notes
   issues.py sync               write the index and the done log again
   issues.py check              fail on a bad issue file or an index out of date (CI)
 
@@ -18,6 +23,7 @@ import argparse
 import datetime
 import pathlib
 import re
+import subprocess
 import sys
 
 STATUSES = ("open", "active", "done")
@@ -26,6 +32,9 @@ HEADING = re.compile(r"^# \[(\d{3})\] (.+?)\s*$", re.M)
 FIELD = re.compile(r"^\*\*([^:*\n]+):\*\*[ \t]*(.*)$", re.M)
 REF = re.compile(r"\[(\d{3})\]")
 SECTIONS = ("Problem", "Approach", "Verification", "Notes")
+RECORD = re.compile(r"^- \d{4}-\d\d-\d\d: fresh read ", re.M)
+OWNER = re.compile(r"^- \d{4}-\d\d-\d\d: owner: ")
+NOTES_ONLY = "<!-- fresh read: the result is in Notes; this is the whole issue file -->"
 
 
 class Issue:
@@ -73,11 +82,19 @@ class Issue:
     def depends(self):
         return REF.findall(self.fields.get("depends on", ""))
 
+    @property
+    def owner_run(self):
+        return self.fields.get("owner-run", "").lower() == "yes"
+
+    def notes(self):
+        body = re.search(r"^## Notes\n(.*?)(?=^## |\Z)", self.text, re.M | re.S)
+        return body.group(1) if body else ""
+
     def line(self):
         marks = ""
         if self.title.startswith("Gate:"):
             marks += "; **gate**"
-        if self.fields.get("owner-run", "").lower() == "yes":
+        if self.owner_run:
             marks += "; **owner-run**"
         return f"- [{self.id}] {self.milestone}: {self.title}{marks}"
 
@@ -218,6 +235,68 @@ def bump(root, issue):
     print(f"Cargo.toml: {line}")
 
 
+def git(*args, test=False):
+    """git's output; on an error, exits with git's message. With `test`, whether git
+    exits 0: for `diff --quiet` and `rev-parse --verify`, 1 is an answer, not an error."""
+    result = subprocess.run(["git", *args], capture_output=True, text=True)
+    if test and result.returncode in (0, 1):
+        return result.returncode == 0
+    if result.returncode != 0:
+        sys.exit(f"git {' '.join(args)}: {result.stderr.strip()}")
+    return result.stdout
+
+
+def owner_only(text):
+    """The issue text with its Notes cut to the owner's decisions: each entry that starts
+    `- YYYY-MM-DD: owner:`, with the indented lines under it."""
+    head, notes, rest = text.partition("\n## Notes\n")
+    keep, owner = [], False
+    for line in rest.splitlines():
+        if line.startswith(("- ", "## ")) or (line and not line[0].isspace()):
+            owner = bool(OWNER.match(line))
+        if owner:
+            keep.append(line)
+    return head + notes + "".join(f"{line}\n" for line in keep)
+
+
+def fresh(root, issue_id):
+    """Writes the inputs of a diff or consolidation read to target/fresh-read/."""
+    issue = find(root, issue_id, ("active",))
+    if not git("rev-parse", "--verify", "-q", "main", test=True):
+        sys.exit("no branch main: the base is searched in main..HEAD")
+    log = git("log", "--reverse", "--format=%H %s", "main..HEAD").splitlines()
+    wip = [sha for sha, _, subject in (c.partition(" ") for c in log)
+           if subject.startswith(f"[{issue.id}] wip:")]
+    base = git("rev-parse", f"{wip[0]}^").strip() if wip else "HEAD"
+    diff = ("diff", "--no-ext-diff", "--no-color")  # a patch, whatever the user's git config
+    skip = [":(exclude)Cargo.lock", f":(exclude){root}/*/{issue.id}-*.md",
+            f":(exclude){root}/done-log.md"]
+    outside = [":(exclude)Cargo.lock", f":(exclude){root}/"]
+    loose = git(*diff, "--name-only", "--", ".", *outside).splitlines()
+    loose += git("ls-files", "--others", "--exclude-standard", "--", ".", *outside).splitlines()
+    if loose:
+        print(f"not staged, so the read does not see them: {', '.join(loose)}", file=sys.stderr)
+    if git(*diff, "--cached", "--quiet", "HEAD", "--", ".", *skip, test=True):
+        if not wip:
+            sys.exit(f"nothing staged for [{issue.id}]: stage its paths first, "
+                     f"{root}/README.md included")
+        print("nothing staged since HEAD: the diff holds the wip commits only", file=sys.stderr)
+    files = {f"{issue.id}.diff": git(*diff, "--cached", "-D", base, "--", ".", *skip)}
+    if git(*diff, "--cached", "--quiet", base, "--", ".", *outside, test=True):
+        print("the result is in Notes: the reader gets the whole issue file")
+        files[f"{issue.id}.issue.md"] = f"{NOTES_ONLY}\n{issue.text}"
+    else:
+        files[f"{issue.id}.issue.md"] = owner_only(issue.text)
+    if issue.title.startswith("Consolidation:"):
+        fork = git("merge-base", "main", "HEAD").strip()
+        files[f"{issue.id}.milestone.diff"] = git(*diff, "--cached", "-D", fork, "--", ".", *skip)
+    out = pathlib.Path("target/fresh-read")
+    out.mkdir(parents=True, exist_ok=True)
+    for name, text in files.items():
+        (out / name).write_text(text)
+        print(f"{out / name}: {text.count(chr(10))} lines")
+
+
 def new(root, args):
     issues = load(root)
     issue_id = f"{max((int(i.id) for i in issues), default=0) + 1:03}"
@@ -259,7 +338,7 @@ def main():
     add.add_argument("--gate", action="store_true", help="questions only the owner answers")
     add.add_argument("--owner-run", action="store_true", help="work only the owner can do")
     add.add_argument("--top", action="store_true", help="first in the Open list, not last")
-    for name in ("start", "close"):
+    for name in ("start", "close", "fresh"):
         commands.add_parser(name).add_argument("id")
     commands.add_parser("sync")
     commands.add_parser("check")
@@ -271,8 +350,12 @@ def main():
         new(root, args)
     elif args.command == "start":
         move(root, find(root, args.id, ("open",)), "active")
+    elif args.command == "fresh":
+        fresh(root, args.id)
     elif args.command == "close":
         issue = find(root, args.id, ("open", "active"))
+        if not issue.owner_run and not RECORD.search(issue.notes()):
+            sys.exit(f"[{issue.id}] has no fresh read in its Notes (docs/fresh-read.md)")
         issue.set_field("Closed", datetime.date.today().isoformat())
         move(root, issue, "done")
         if args.dir == "issues":

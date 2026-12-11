@@ -37,6 +37,8 @@ just ios-archive && just ios-upload   # the App Store archive, then TestFlight
 ```
 
 - `IOS_TEAM` (the Apple developer team id) is in `.env` or the environment.
+- The simulator build plays no sound (`audio::Silent`): the simulator plays through the
+  Mac's speakers.
 - A screenshot: `xcrun simctl io <id> screenshot file.png`. Name the simulator's id:
   several can be booted. Stop the app: `xcrun simctl terminate <id> <app id>`.
 - A dev tools variable: `SIMCTL_CHILD_GAME_SCENE=gameplay just ios-sim --features dev_tools`.

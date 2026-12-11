@@ -2,6 +2,15 @@
 
 Every closed issue, newest first. `tools/issues.py` writes this file.
 
+- [025] M2: Check runs make no sound (2026-12-11)
+- [024] M2: Consolidation: M2, the release (2026-12-11)
+- [023] M2: Test run: Claude Code, Codex and omp in scratch clones (2026-12-11)
+- [022] M2: The style read (2026-12-11)
+- [021] M2: The consolidation read (2026-12-11)
+- [020] M2: The intake read (2026-12-11)
+- [019] M2: Fresh reads at the pitch (2026-12-11)
+- [018] M2: Fresh reads: the procedure, the diff read, the close check (2026-12-11)
+- [017] M2: The interview: open questions first (2026-12-11)
 - [016] M1: Xcode 27: the UIScene life cycle, the default simulator (2026-12-11)
 - [015] M1: Dependency update: crates, Android build, CI actions (2026-12-11)
 - [014] M1: Version rule: an issue raises the patch, a milestone the minor, the release is 1.0.0 (2026-11-11)

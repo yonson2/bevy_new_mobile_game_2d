@@ -31,7 +31,15 @@ pub(super) fn plugin(app: &mut App) {
                 log_started,
             ),
         );
+    // The simulator plays through the Mac's speakers.
+    #[cfg(target_env = "sim")]
+    app.insert_resource(Silent);
 }
+
+/// Nobody hears a sound, whatever the Sound setting says; the sounds still start and log.
+/// A check makes no noise: shot and replay runs and the simulator insert it at startup.
+#[derive(Resource)]
+pub struct Silent;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Track {
@@ -199,8 +207,12 @@ fn play_sfx(mut commands: Commands, mut sounds: MessageReader<Sfx>, audio: Res<S
     }
 }
 
-fn apply_sound_setting(save: Res<Save>, mut global_volume: ResMut<GlobalVolume>) {
-    let volume = if save.settings.sound {
+fn apply_sound_setting(
+    save: Res<Save>,
+    silent: Option<Res<Silent>>,
+    mut global_volume: ResMut<GlobalVolume>,
+) {
+    let volume = if save.settings.sound && silent.is_none() {
         Volume::Linear(1.)
     } else {
         Volume::SILENT
@@ -259,5 +271,21 @@ mod tests {
         assert_eq!(music_for(Screen::Title), Some(Track::Title));
         assert_eq!(music_for(Screen::GameOver), Some(Track::Title));
         assert_eq!(music_for(Screen::Gameplay), Some(Track::Game));
+    }
+
+    #[test]
+    fn silent_wins_over_the_sound_setting() {
+        let mut app = App::new();
+        let mut save = Save::default();
+        save.settings.sound = true;
+        app.insert_resource(save)
+            .insert_resource(Silent)
+            .init_resource::<GlobalVolume>()
+            .add_systems(Update, apply_sound_setting);
+        app.update();
+        assert_eq!(
+            app.world().resource::<GlobalVolume>().volume,
+            Volume::SILENT
+        );
     }
 }

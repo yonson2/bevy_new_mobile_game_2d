@@ -24,5 +24,6 @@ for seed in 1 2 3; do
     echo "seed $seed: $(cat "$out/30.txt")"
     echo "$seed $(cut -d' ' -f4 "$out/30.txt")" >> "$out/hashes.txt"
 done
-grep -v '^#' tools/replay-hashes.txt | diff - "$out/hashes.txt"
+grep -v '^#' tools/replay-hashes.txt > "$out/pinned.txt"
+diff "$out/pinned.txt" "$out/hashes.txt"
 echo "replay: the same state at 30, 60 and 120 fps, as in tools/replay-hashes.txt"

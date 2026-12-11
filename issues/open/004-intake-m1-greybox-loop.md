@@ -18,9 +18,11 @@ The intake steps, as for every milestone:
    seeded draws, the HUD, a first tuning pass, the replay scene for the game's own loop
    (`tools/replay-hashes.txt`), and the removal of `src/demo/`.
 3. Map each clause of the goal to its issues in Notes. File what is missing.
-4. Ask the owner what only the owner can answer; record the answers.
-5. Order the milestone in the Open list. [005] and [006] stay last.
-6. Start the milestone's branch: `git switch -c m1`.
+4. The fresh read intake (`docs/fresh-read.md`) of the map and the filed issues; apply
+   the fixes. Its owner questions join step 5.
+5. Ask the owner what only the owner can answer; record the answers.
+6. Order the milestone in the Open list. [005] and [006] stay last.
+7. Start the milestone's branch: `git switch -c m1`.
 
 Greybox means no generated art and no generated sound: shapes, the theme's colours, the
 placeholder font. The question is whether the loop is fun, and art hides the answer.

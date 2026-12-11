@@ -5,9 +5,10 @@ template deletes `meta/` in its first issue and keeps its own tracker in `issues
 
 Same format and same tool as a game's tracker (`issues/README.md` has the rules):
 `python3 tools/issues.py --dir meta/issues <command>`.
+A meta issue's fresh read: `python3 tools/issues.py --dir meta/issues fresh N`.
 
 <!-- issues:next -->
-Next ID: 017
+Next ID: 026
 <!-- /issues:next -->
 
 ## Active
@@ -25,6 +26,7 @@ Next ID: 017
 <!-- issues:milestones -->
 - [x] M0 Template v1
 - [x] M1 Upkeep
+- [x] M2 Fresh reads
 <!-- /issues:milestones -->
 
 ## Milestone goals
@@ -33,3 +35,6 @@ Next ID: 017
   passes its checks, and starts the interview that turns it into a game.
 - **M1 Upkeep:** the template follows Bevy and the generators, and takes back what the
   games made from it learn.
+- **M2 Fresh reads:** a fresh reader checks the agent's work at the pitch, each intake, each
+  issue, each consolidation and the style docs, and an agent in Claude Code, Codex or omp
+  can follow the flow.

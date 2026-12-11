@@ -29,7 +29,7 @@ check:
     tools/replay.sh
 
 # The issue tracker: `just issue new "Title" -m M1`, `just issue start 12`,
-# `just issue close 12`, `just issue check`.
+# `just issue fresh 12`, `just issue close 12`, `just issue check`.
 [positional-arguments]
 issue *args:
     python3 tools/issues.py "$@"

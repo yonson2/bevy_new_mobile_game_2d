@@ -12,7 +12,11 @@ GAME_STYLE=smooth GAME_SHOT_SCENE=gameplay just shot target/shots/smooth.png
 ```
 
 A shot run opens no window and does not take the focus. Each frame advances time by a
-fixed step, so the same seed gives the same picture. Read the PNG to see the result.
+fixed step, so the same seed gives the same picture. Read the PNG to see the result. A
+shot needs the GPU. An agent sandbox that hides it (Claude Code's Bash sandbox, Codex's
+`workspace-write` sandbox) fails with "Unable to find a GPU!". Then ask the owner to let
+the shot run outside the sandbox. Without the picture, an issue whose Verification is a
+picture does not close: it stops as `wip`, or the owner moves the shot to another issue.
 
 | Variable | Meaning |
 |---|---|
@@ -41,8 +45,9 @@ adds it. A screen without a scene cannot be checked.
 
 A `dev_tools` build logs each `Screen` change, each gesture, each sound that starts, and
 a warning for each update over 16 ms: `slow update: <update> (frame <frame>)`. The update
-is the game's logic without the rendering. The Android emulator renders in software: its
-times say nothing about a phone.
+is the game's logic without the rendering. Shot and replay runs play no sound
+(`audio::Silent`): the `audio: .. starts` line is how a check hears one. The Android
+emulator renders in software: its times say nothing about a phone.
 
 ## The replay check
 
@@ -54,7 +59,8 @@ The hash must be the same at the three frame rates and equal its line in
 - The hash comes from `state_hash` (in `src/demo/` until M1 replaces the demo): it must cover everything that
   gameplay changes (positions by their bits, counters, the RNG state).
 - A change to the rules moves the hashes. Update `tools/replay-hashes.txt` in the same
-  commit and say why in the issue. A change that should not move them, and does, is a bug.
+  commit and say why in the issue's Approach. A change that should not move them, and
+  does, is a bug.
 - A difference between frame rates means gameplay depends on the frame: look for
   gameplay outside `FixedUpdate`, a missing order between two systems, or a reaction to a
   state change (it lands only with the next frame).
