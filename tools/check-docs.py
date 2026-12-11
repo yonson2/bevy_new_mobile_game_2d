@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIMITS = {"AGENTS.md": 120, "ARCHITECTURE.md": 250, "README.md": 120}
 DOCS_LIMIT = 250
-PATH = re.compile(r"`((?:src|tools|docs|assets|mobile|issues|tracker|art-src|audio-src|meta)/[^`\s*<>{}]+|[A-Za-z_.-]+\.(?:md|toml))`")
+PATH = re.compile(r"`((?:src|tools|docs|assets|mobile|issues|tracker|art-src|audio-src)/[^`\s*<>{}]+|[A-Za-z_.-]+\.(?:md|toml))`")
 FENCE = re.compile(r"^```.*?^```", re.M | re.S)
 # Folders that git ignores.
 SKIP = ("art-src/raw", "audio-src/takes")

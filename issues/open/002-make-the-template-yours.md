@@ -7,8 +7,8 @@
 **Closed:** -
 
 ## Problem
-The repository still has the template's name, its own work log and its README. The
-game's history must start clean, and a later fix to the template must be possible to find.
+The repository still has the template's name and its README. A later fix to the
+template must be possible to find.
 
 ## Approach
 1. `Cargo.toml`, `[package.metadata.app]`: the name and the id from [001]. Nothing else
@@ -17,21 +17,19 @@ game's history must start clean, and a later fix to the template must be possibl
 3. Record where the game came from: in `docs/template.md` keep the Repository and
    Version lines and replace the rest with a list, empty for now, of the fixes to take
    back. A bug found in the template's code is fixed here and gets a line in that list.
-4. Delete `meta/` (the template's own work log) and its entry in the loop of
-   `tools/check-repo.sh`.
-5. The board: if [001] said to drop it, delete `tracker/`, the `board` recipe in the
+4. The board: if [001] said to drop it, delete `tracker/`, the `board` recipe in the
    `justfile`, and its lines in `AGENTS.md`, `ARCHITECTURE.md` and `README.md`.
-6. `README.md`: the game's, not the template's: what the game is, how to run it.
+5. `README.md`: the game's, not the template's: what the game is, how to run it.
    `LICENSE` is the template's (MIT No Attribution: it asks for nothing). Delete it; ask
    the owner for the game's licence only if the game's repository will be public.
-7. `just check` names what still points at a deleted path.
+6. `just check` names what still points at a deleted path.
 
 The demo, its icon and its sounds stay until M1 replaces the demo and M2 decides the
 look: the checks need a game to check. The title shows the game's name over the demo.
 
 ## Verification
 `just check` passes; `grep -rn "New Game\|com.example.newgame" Cargo.toml src` finds
-nothing; `meta/` is gone; `just shot` shows the title with the game's name.
+nothing; `just shot` shows the title with the game's name.
 
 ## Notes
 -

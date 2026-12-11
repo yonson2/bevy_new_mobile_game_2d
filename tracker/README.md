@@ -14,6 +14,6 @@ npm run build    # static site in tracker/dist
 ```
 
 `ISSUES_DIR` selects the issues folder. It is a path from the repo root. The default is
-`issues`. For the work log of the template: `ISSUES_DIR=meta/issues npm run build`.
+`issues`.
 
 The build stops with a message if the folder has no `README.md`.
