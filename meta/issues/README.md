@@ -8,7 +8,7 @@ Same format and same tool as a game's tracker (`issues/README.md` has the rules)
 A meta issue's fresh read: `python3 tools/issues.py --dir meta/issues fresh N`.
 
 <!-- issues:next -->
-Next ID: 025
+Next ID: 026
 <!-- /issues:next -->
 
 ## Active
@@ -19,7 +19,7 @@ Next ID: 025
 ## Open (priority order)
 
 <!-- issues:open -->
-- [023] M2: Test run: Claude Code, Codex and omp in scratch clones
+- [025] M2: Check runs make no sound
 - [024] M2: Consolidation: M2, the release
 <!-- /issues:open -->
 

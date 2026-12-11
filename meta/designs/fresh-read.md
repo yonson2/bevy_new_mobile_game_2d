@@ -165,6 +165,19 @@ run, checks each one and records the result.
     `--sandbox workspace-write`. `claude -p` and `omp -p` (it has `--approval-mode`) are
     not checked. Meta [023] tests each flag before a run.
 
+The answers of meta [023] (2026-12-11; its Notes have the detail):
+
+-   **A subagent tool**: each agent has one (Claude Code `Agent`, Codex `multi_agent`,
+    omp `task`). No run needed the self-read.
+-   **Freshness**: 25 readers wrote their first line; each wrote "no code word".
+-   **Subagents and `AGENTS.md`**: Codex readers have it in their starting context, omp
+    readers cite it, and Claude Code readers read it with a tool (`claude -p` in a folder
+    that was never trusted loads no project file).
+-   **The flags**: Claude Code's sandbox settings; Codex `workspace-write` with `.git` as
+    a writable root (its sandbox hides the GPU), or `sandbox-exec` around
+    `--dangerously-bypass-approvals-and-sandbox`; omp, which has no write sandbox, under
+    `sandbox-exec`. Each passed its touch test.
+
 ## Critical User Journeys (CUJs)
 
 ### CUJ 1: A new owner pitches a game
@@ -800,8 +813,9 @@ issue such as [001] or [004].
 | meta [020] | The intake read | meta [019] | `docs/fresh-read/intake.md`; its row; [004]'s step; the intake Rules clause |
 | meta [021] | The consolidation read | meta [020] | `docs/fresh-read/consolidation.md`; its row; [006]'s step; the consolidation Rules clause |
 | meta [022] | The style read | meta [021] | `docs/fresh-read/style.md`; its row; the steps in [009] and [010] |
-| meta [023] | Test run: Claude Code, Codex and omp in scratch clones | meta [022] | no template file; fixes or new meta issues |
-| meta [024] | Consolidation: M2, the release | meta [023] | `docs/template.md`; `README.md`; a consolidation read of meta M2; the merge |
+| meta [023] | Test run: Claude Code, Codex and omp in scratch clones | meta [022] | the run's fixes: `tools/replay.sh`, a `docs/dev-harness.md` line; files meta [025] |
+| meta [025] | Check runs make no sound | meta [023] | `audio::Silent` in `src/audio.rs` and `src/dev_tools.rs`; hard rule 7; lines in `docs/dev-harness.md`, `docs/mobile.md`, `ARCHITECTURE.md` |
+| meta [024] | Consolidation: M2, the release | meta [023], meta [025] | `docs/template.md`; `README.md`; a consolidation read of meta M2; the merge |
 
 Each issue adds its own rows to the point table in `docs/fresh-read.md`, together with the
 role file that the row names, so `tools/check-docs.py` always passes. Meta [019] adds two
@@ -814,17 +828,21 @@ rows (pitch 1 and pitch 2); the others add one.
 | `meta/designs/fresh-read.md` | [017] | committed: the design and the owner's dated decisions |
 | `meta/issues/README.md` | [017], [018] | the meta M2 line and goal; the line on meta fresh reads |
 | `meta/issues/open/017-*.md` to `024-*.md` | [017] | the meta issues, with bodies from this plan |
+| `meta/issues/open/025-*.md` | [023] | the owner heard the game's sounds during the run |
 | `issues/open/001-gate-the-game.md` | [017], [019] | three parts; the two pitch reads |
 | `docs/game.md` | [017] | the stub names the player |
-| `AGENTS.md` | [017], [018] | the owner bullet; the guard line, rules 1 and 8, the `owner:` line, two rows |
+| `AGENTS.md` | [017], [018], [025] | the owner bullet; the guard line, rules 1 and 8, the `owner:` line, two rows; rule 7: a check makes no sound |
 | `README.md` | [017], [024] | the interview's order; the fresh-read sentence |
 | `docs/fresh-read.md` | [018] to [022] | the procedure; one row for each new point |
 | `docs/fresh-read/diff.md` | [018] | the diff role |
 | `tools/issues.py` | [018] | `fresh N`; the check in `close N` |
 | `justfile` | [018] | the `issue` recipe's comment names `fresh` |
 | `issues/README.md` | [018], [020], [021] | the sequence, the Rules bullet, the Notes bullet; the intake and consolidation clauses |
-| `ARCHITECTURE.md` | [018] | "Fresh read" in the glossary; section 7: the reason for a break goes in Approach |
-| `docs/dev-harness.md` | [018] | the reason for a replay-hash change goes in Approach |
+| `ARCHITECTURE.md` | [018], [025] | "Fresh read" in the glossary; section 7: the reason for a break goes in Approach; `Silent` in the `audio` row |
+| `docs/dev-harness.md` | [018], [023], [025] | the reason for a replay-hash change goes in Approach; a shot needs the GPU; shot and replay runs are silent |
+| `tools/replay.sh` | [023] | compares two files: Claude Code's sandbox refuses `diff` its stdin |
+| `src/audio.rs`, `src/dev_tools.rs` | [025] | `audio::Silent`: shot and replay runs and the simulator build make no sound; a test |
+| `docs/mobile.md` | [025] | the simulator build is silent |
 | `docs/fresh-read/pitch.md` | [019] | the pitch role |
 | `docs/fresh-read/intake.md` | [020] | the intake role |
 | `issues/open/004-intake-m1-greybox-loop.md` | [020] | the intake read as a step |
@@ -833,9 +851,10 @@ rows (pitch 1 and pitch 2); the others add one.
 | `docs/fresh-read/style.md` | [022] | the style role |
 | `issues/open/009-gate-the-look.md` | [022] | two style reads as a step |
 | `issues/open/010-gate-the-sound.md` | [022] | one style read as a step |
-| `docs/template.md` | [024] | the version; the meta milestone line; the adoption list |
+| `docs/template.md` | [024] | the version; the meta milestone line; the adoption list; the other changes of the release |
 
-No file under `src/` changes, so no phone build is needed.
+Only meta [025] changes `src/`. Its one simulator line compiles in
+`cargo clippy --target aarch64-apple-ios-sim`; no phone build is needed.
 
 ### Meta [017]: The interview: open questions first
 
@@ -1280,8 +1299,8 @@ Notes have a `fresh read diff` line.
     against what was built.
 2.  **`docs/template.md`**:
     -   The version: the next one under the rule in this file (year.month.count). One
-        raise for the whole milestone is deliberate: the reads work only together, so a
-        game takes them as one change.
+        raise for the whole milestone is deliberate: `m2` reaches `main` in one merge,
+        and the reads work only together, so a game takes the milestone as one change.
     -   The "Keeping the template current" paragraph: "milestone M1 Upkeep, branch `m1`"
         becomes "one meta milestone at a time, each on its own branch
         (`meta/issues/README.md` lists them)".
@@ -1292,6 +1311,9 @@ Notes have a `fresh read diff` line.
         the owner bullets, two rows), `issues/README.md` (the Rules) and
         `ARCHITECTURE.md` (the glossary). In open seeded issues ([004], [006], [009],
         [010]), add their read steps. To undo it, undo each item.
+    -   After it, "Other changes in <version>": the [023] fixes (`tools/replay.sh`, the
+        shot line in `docs/dev-harness.md`) and [025] (`audio::Silent` in `src/audio.rs`
+        and `src/dev_tools.rs`, hard rule 7, the doc lines), each with its files.
 3.  **`README.md`**, after "You decide at the gates ...": "At fixed points (the pitch, the
     start and end of each milestone, each issue, the style docs) a fresh read runs: a
     second agent with none of the conversation reads the agent's work
@@ -1319,4 +1341,5 @@ the merge.
 -   **The tool**: the scratch-clone checks of meta [018].
 -   **The flow in real agents**: meta [023] (pitch, diff and intake reads) and meta [024]
     (the consolidation read). The style read is not tried in a run.
--   **No app code changes**: no phone build is needed.
+-   **App code**: only meta [025]; `cargo clippy --target aarch64-apple-ios-sim` compiles
+    its simulator line. No phone build is needed.

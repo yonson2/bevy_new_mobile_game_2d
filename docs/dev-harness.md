@@ -12,7 +12,11 @@ GAME_STYLE=smooth GAME_SHOT_SCENE=gameplay just shot target/shots/smooth.png
 ```
 
 A shot run opens no window and does not take the focus. Each frame advances time by a
-fixed step, so the same seed gives the same picture. Read the PNG to see the result.
+fixed step, so the same seed gives the same picture. Read the PNG to see the result. A
+shot needs the GPU. An agent sandbox that hides it (Claude Code's Bash sandbox, Codex's
+`workspace-write` sandbox) fails with "Unable to find a GPU!". Then ask the owner to let
+the shot run outside the sandbox. Without the picture, an issue whose Verification is a
+picture does not close: it stops as `wip`, or the owner moves the shot to another issue.
 
 | Variable | Meaning |
 |---|---|
