@@ -1,10 +1,10 @@
 # [027] Main without meta
 
-**Status:** open
+**Status:** done
 **Milestone:** M3
 **Depends on:** [026]
 **Created:** 2026-12-11
-**Closed:** -
+**Closed:** 2026-12-11
 
 ## Problem
 Four files outside `meta/` name it, and a release without `meta/` must pass `just check`
@@ -25,8 +25,17 @@ and read clean to a game owner.
 ## Verification
 `git grep -n "meta/" -- . ':!meta'` finds only lines of `docs/template.md`, "Keeping
 the template current"; in a worktree of the staged tree without `meta/` (`git
-write-tree` and `git commit-tree` from an index without `meta/`, as `meta/release.sh`
-does), `tools/check-repo.sh` passes; `just check` passes.
+write-tree` and `git commit-tree` from an index without `meta/`, as [028]'s `meta/release.sh`
+will), `tools/check-repo.sh` passes; `just check` passes.
 
 ## Notes
--
+- 2026-12-11: `git grep -n "meta/" -- . ':!meta'` finds only `docs/template.md` lines 16
+  and 17; in a worktree of the staged tree without `meta/`, `tools/check-repo.sh` passes
+  (16 open issues, 9 ledger files, 19 docs); `just check` passes.
+- 2026-12-11: fresh read diff: fresh, 3 findings
+- 2026-12-11: fixed Minor "[002]'s 'history must start clean' was the reason to delete
+  `meta/`": the clause goes.
+- 2026-12-11: fixed Minor "`meta/issues/README.md` says `main` has no `meta/` before the
+  release": "From 2026.12.4".
+- 2026-12-11: fixed Minor "the Verification names a script that does not exist yet":
+  "as [028]'s `meta/release.sh` will".

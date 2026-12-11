@@ -1,11 +1,12 @@
 # Template issues
 
-The work log of the template itself: past, present and future. A game made from the
-template deletes `meta/` in its first issue and keeps its own tracker in `issues/`.
+The work log of the template itself: past, present and future. From 2026.12.4, `main`,
+where a game starts, has no `meta/`: a game keeps only its own tracker in `issues/`.
 
 Same format and same tool as a game's tracker (`issues/README.md` has the rules):
 `python3 tools/issues.py --dir meta/issues <command>`.
 A meta issue's fresh read: `python3 tools/issues.py --dir meta/issues fresh N`.
+The board of this tracker: `cd tracker && ISSUES_DIR=meta/issues npm run build`.
 
 <!-- issues:next -->
 Next ID: 030
@@ -19,7 +20,6 @@ Next ID: 030
 ## Open (priority order)
 
 <!-- issues:open -->
-- [027] M3: Main without meta
 - [028] M3: The release script and the develop branch
 - [029] M3: Consolidation: M3, the release
 <!-- /issues:open -->

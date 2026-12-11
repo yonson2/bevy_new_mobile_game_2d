@@ -2,6 +2,7 @@
 
 Every closed issue, newest first. `tools/issues.py` writes this file.
 
+- [027] M3: Main without meta (2026-12-11)
 - [026] M3: Intake: M3 Release branch (2026-12-11)
 - [025] M2: Check runs make no sound (2026-12-11)
 - [024] M2: Consolidation: M2, the release (2026-12-11)
