@@ -6,6 +6,8 @@ mod demo;
 mod dev_tools;
 mod haptics;
 mod input;
+#[cfg(target_os = "ios")]
+mod ios_scene;
 mod platform;
 mod rng;
 mod save;
@@ -109,6 +111,8 @@ pub fn app() -> App {
         theme::plugin,
         screens::plugin,
     ));
+    #[cfg(target_os = "ios")]
+    app.add_plugins(ios_scene::plugin);
     #[cfg(feature = "dev_tools")]
     app.add_plugins(dev_tools::plugin);
     app

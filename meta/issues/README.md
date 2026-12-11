@@ -7,7 +7,7 @@ Same format and same tool as a game's tracker (`issues/README.md` has the rules)
 `python3 tools/issues.py --dir meta/issues <command>`.
 
 <!-- issues:next -->
-Next ID: 016
+Next ID: 017
 <!-- /issues:next -->
 
 ## Active

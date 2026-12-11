@@ -23,6 +23,7 @@ src/
   haptics.rs          haptics as messages; iOS and Android back ends
   platform.rs         the safe area, suspend and resume, Android's Back
   share.rs            the system share sheet
+  ios_scene.rs        iOS 27's UIScene life cycle, bridged to winit 0.30
   strings.rs          every text a player sees
   asset_tracking.rs   assets that load before the title
   dev_tools.rs        shots, scenes, scripted touches (feature `dev_tools`)

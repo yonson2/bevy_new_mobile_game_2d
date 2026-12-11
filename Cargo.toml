@@ -33,8 +33,18 @@ tracing = { version = "0.1.44", features = ["max_level_debug", "release_max_leve
 jni = "0.21.1"
 
 [target.'cfg(target_os = "ios")'.dependencies]
+# The scene's life cycle notifications (`src/ios_scene.rs`).
+block2 = "0.5.1"
 objc2 = "0.5.2"
-objc2-foundation = { version = "0.2.2", features = ["NSArray", "NSString", "NSURL"] }
+objc2-foundation = { version = "0.2.2", features = [
+    "block2",
+    "NSArray",
+    "NSEnumerator",
+    "NSNotification",
+    "NSOperation",
+    "NSString",
+    "NSURL",
+] }
 objc2-ui-kit = { version = "0.2.2", features = [
     "block2",
     "UIActivity",
@@ -46,11 +56,15 @@ objc2-ui-kit = { version = "0.2.2", features = [
     "UIPopoverPresentationController",
     "UIPresentationController",
     "UIResponder",
+    "UIScene",
     "UISelectionFeedbackGenerator",
     "UIView",
     "UIViewController",
     "UIWindow",
+    "UIWindowScene",
 ] }
+# The window handle's UIView, to put the window into the scene (`src/ios_scene.rs`).
+raw-window-handle = "0.6.2"
 # Core Haptics has bindings only in the objc2 0.6 family, which cpal already brings in:
 # renamed, beside winit's 0.5.
 objc2-06 = { package = "objc2", version = "0.6.5" }

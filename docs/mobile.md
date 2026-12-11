@@ -31,7 +31,7 @@ Do not rename the package `game` or the library `mobile`: scripts and JNI names 
 ```sh
 just ios-sim                          # build, install, start on the simulator; no window
 just ios-sim --features dev_tools
-IOS_SIM="iPhone 16 Pro" just ios-sim
+IOS_SIM="iPhone 17 Pro" just ios-sim
 IOS_DEVICE=<id> just ios-device       # a phone; signed by IOS_TEAM
 just ios-archive && just ios-upload   # the App Store archive, then TestFlight
 ```
@@ -42,6 +42,11 @@ just ios-archive && just ios-upload   # the App Store archive, then TestFlight
 - A dev tools variable: `SIMCTL_CHILD_GAME_SCENE=gameplay just ios-sim --features dev_tools`.
 - The log: `xcrun simctl spawn <id> log show --last 1m --style compact --predicate
   'process == "Game"'`.
+- iOS 27 starts an app built with its SDK (Xcode 27) only with the UIScene life cycle:
+  `Info.plist` declares one scene, and `src/ios_scene.rs` bridges it to winit 0.30. Drop
+  that module when winit supports scenes. The iOS 27.0 iPad simulator crashes
+  `backboardd` when an iPhone-only app returns from the background (a simulator bug):
+  test the return on an iPhone simulator.
 - `mobile/ios/ios-src/PrivacyInfo.xcprivacy` declares the APIs the app uses. Update it
   when the game adds a tracker, an ad SDK or a new API category.
 

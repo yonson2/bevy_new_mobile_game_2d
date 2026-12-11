@@ -74,13 +74,13 @@ android-run *cargo_args: (android cargo_args)
     '{{adb}}' shell am start -n {{app_id}}/mobile.game.MainActivity
 
 ios_dir := "mobile/ios"
-ios_sim := env_var_or_default("IOS_SIM", "iPhone 16")
+ios_sim := env_var_or_default("IOS_SIM", "iPhone 17")
 # The Apple developer team that signs device and release builds.
 ios_team := env_var_or_default("IOS_TEAM", "")
 ios_build := "xcodebuild -quiet -project " + ios_dir + "/Game.xcodeproj -scheme Game -configuration Debug -derivedDataPath target/ios APP_NAME=" + quote(app_name) + " PRODUCT_BUNDLE_IDENTIFIER=" + app_id + " MARKETING_VERSION=" + version + " CURRENT_PROJECT_VERSION=" + build_number
 ios_signed := ios_build + " DEVELOPMENT_TEAM=" + ios_team + " -allowProvisioningUpdates"
 
-# Build, install and start on the iOS simulator `IOS_SIM` (default iPhone 16), no window.
+# Build, install and start on the iOS simulator `IOS_SIM` (default iPhone 17), no window.
 # Extra arguments go to cargo, for example `--features dev_tools`.
 ios-sim *cargo_args:
     #!/usr/bin/env bash
