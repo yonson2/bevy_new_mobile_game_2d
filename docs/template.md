@@ -3,7 +3,7 @@
 This repository is the template itself.
 
 - Repository: https://github.com/yonson2/bevy_new_mobile_game_2d
-- Version: 2026.12.4
+- Version: 2026.12.5
 
 In a game made from it, issue [002] replaces the rest of this file with the game's
 origin and keeps the two lines above. A game made with "Use this template" has no git
@@ -22,11 +22,12 @@ each on its own branch from `develop` (`meta/issues/README.md` lists them). Do t
 - what the games learned: a pattern or a fix that three games needed belongs here.
 
 Each meta milestone merges into `develop`. In its consolidation, if `git diff --quiet
-main HEAD -- . ':!meta'` fails (the milestone or a pull request merged into `develop`
-changed a file outside `meta/`), it raises the version (year.month.count) once; after
-the merge, `meta/release.sh` gives `main` a release: `develop`'s files without `meta/`,
-one commit on the last release, tagged with the version. The owner pushes `develop`,
-`main` and the tag. Otherwise the milestone makes no release.
+main HEAD -- . ':!meta'` fails (the milestone, or a pull request merged into `develop`
+before the milestone's branch started, changed a file outside `meta/`), it raises the
+version (year.month.count) once, unless that version has no tag yet (a release failed);
+after the merge, `meta/release.sh` gives `main` a release: `develop`'s files without
+`meta/`, one commit on the last release, tagged with the version. The owner pushes
+`develop`, `main` and the tag. Otherwise the milestone makes no release.
 
 ## Adopting fresh reads in a game made before 2026.12.3
 
@@ -69,3 +70,9 @@ To undo it, undo each item.
 - `tools/check-repo.sh` checks `issues` and each `*/issues` tracker;
   `tools/check-docs.py` checks no `meta/` path; `tools/issues.py` has `--base BRANCH`
   for `fresh`; CI runs on `develop` too.
+
+## Other changes in 2026.12.5
+
+- `README.md` has four badges: CI on `main`, the template version, Bevy and the licence.
+  [002] step 5 deletes them in a game (`issues/open/002-make-the-template-yours.md`).
+  A game made before has no badges: nothing to take.

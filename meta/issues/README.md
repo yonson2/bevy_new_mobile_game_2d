@@ -29,7 +29,6 @@ Next ID: 033
 ## Open (priority order)
 
 <!-- issues:open -->
-- [032] M4: Consolidation: M4, the release
 <!-- /issues:open -->
 
 ## Milestones
@@ -39,7 +38,7 @@ Next ID: 033
 - [x] M1 Upkeep
 - [x] M2 Fresh reads
 - [x] M3 Release branch
-- [ ] M4 README badges
+- [x] M4 README badges
 <!-- /issues:milestones -->
 
 ## Milestone goals
