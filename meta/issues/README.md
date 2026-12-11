@@ -29,7 +29,6 @@ Next ID: 033
 ## Open (priority order)
 
 <!-- issues:open -->
-- [031] M4: README badges
 - [032] M4: Consolidation: M4, the release
 <!-- /issues:open -->
 

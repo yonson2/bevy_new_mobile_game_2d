@@ -1,10 +1,10 @@
 # [031] README badges
 
-**Status:** open
+**Status:** done
 **Milestone:** M4
 **Depends on:** [030]
 **Created:** 2026-12-11
-**Closed:** -
+**Closed:** 2026-12-11
 
 ## Problem
 A visitor of the template's GitHub page cannot see at a glance whether CI passes on
@@ -39,3 +39,10 @@ badges; `just check` passes.
 - 2026-12-11: owner: chose "Native CI + shields": "GitHub's own ci.yml status badge,
   plus static shields.io badges for the licence, the latest tag (template version) and
   Bevy. No action, no secret, nothing ships to a game." Not the ci-badges action.
+- 2026-12-11: line 3 of `README.md` has the four badges in order; read back from that
+  line, each image answers 200 with the titles "CI - passing", "template: v2026.12.4",
+  "Bevy: 0.20.1" and "licence: MIT-0", and the targets are the four of the Approach.
+  [002] step 5 says the badges go. `just check` passes.
+- 2026-12-11: fresh read diff: fresh, 1 findings
+- 2026-12-11: fixed Minor "'its badges go too' can read as 'keep them'": [002] step 5
+  says "delete the template's badges".

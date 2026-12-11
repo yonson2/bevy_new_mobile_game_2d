@@ -1,5 +1,7 @@
 # bevy_new_mobile_game_2d
 
+[![CI](https://github.com/yonson2/bevy_new_mobile_game_2d/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yonson2/bevy_new_mobile_game_2d/actions/workflows/ci.yml?query=branch%3Amain) [![Template version](https://img.shields.io/github/v/tag/yonson2/bevy_new_mobile_game_2d?sort=semver&label=template)](https://github.com/yonson2/bevy_new_mobile_game_2d/tags) [![Bevy version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyonson2%2Fbevy_new_mobile_game_2d%2Fmain%2FCargo.toml&query=%24.dependencies.bevy.version&label=Bevy)](https://bevyengine.org) [![Licence](https://img.shields.io/github/license/yonson2/bevy_new_mobile_game_2d?label=licence)](LICENSE)
+
 A template for 2D games on iOS and Android with Rust and [Bevy](https://bevyengine.org),
 made to be worked on by an AI agent together with its owner. It follows the layout of
 [bevy_new_2d](https://github.com/TheBevyFlock/bevy_new_2d) and adds what a phone game

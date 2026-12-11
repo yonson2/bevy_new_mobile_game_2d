@@ -2,6 +2,7 @@
 
 Every closed issue, newest first. `tools/issues.py` writes this file.
 
+- [031] M4: README badges (2026-12-11)
 - [030] M4: Intake: M4 README badges (2026-12-11)
 - [029] M3: Consolidation: M3, the release (2026-12-11)
 - [028] M3: The release script and the develop branch (2026-12-11)
