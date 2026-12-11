@@ -19,7 +19,8 @@ template must be possible to find.
    back. A bug found in the template's code is fixed here and gets a line in that list.
 4. The board: if [001] said to drop it, delete `tracker/`, the `board` recipe in the
    `justfile`, and its lines in `AGENTS.md`, `ARCHITECTURE.md` and `README.md`.
-5. `README.md`: the game's, not the template's: what the game is, how to run it.
+5. `README.md`: the game's, not the template's: delete the template's badges; write what
+   the game is and how to run it.
    `LICENSE` is the template's (MIT No Attribution: it asks for nothing). Delete it; ask
    the owner for the game's licence only if the game's repository will be public.
 6. `just check` names what still points at a deleted path.
