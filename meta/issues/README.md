@@ -5,8 +5,16 @@ where a game starts, has no `meta/`: a game keeps only its own tracker in `issue
 
 Same format and same tool as a game's tracker (`issues/README.md` has the rules):
 `python3 tools/issues.py --dir meta/issues <command>`.
-A meta issue's fresh read: `python3 tools/issues.py --dir meta/issues fresh N`.
-The board of this tracker: `cd tracker && ISSUES_DIR=meta/issues npm run build`.
+A meta issue's fresh read: `python3 tools/issues.py --dir meta/issues --base develop
+fresh N`. The board of this tracker: `cd tracker && ISSUES_DIR=meta/issues npm run build`.
+
+For meta work, this replaces the merge into `main` in hard rule 2 of `AGENTS.md` and in
+the consolidation rule of `issues/README.md`, and `main` in `docs/fresh-read.md` and
+`docs/fresh-read/consolidation.md` reads as `develop`: a meta milestone's branch starts
+from `develop` and merges into it (`--no-ff`). A meta milestone that changes a file
+outside `meta/` raises the version once, in its consolidation (`docs/template.md`), and
+ends with `meta/release.sh` on `develop`; one that changes only `meta/` does neither.
+The owner pushes `develop`; after a release, also `main` and the tag.
 
 <!-- issues:next -->
 Next ID: 030
@@ -20,7 +28,6 @@ Next ID: 030
 ## Open (priority order)
 
 <!-- issues:open -->
-- [028] M3: The release script and the develop branch
 - [029] M3: Consolidation: M3, the release
 <!-- /issues:open -->
 

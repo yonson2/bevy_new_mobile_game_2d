@@ -1,10 +1,10 @@
 # [028] The release script and the develop branch
 
-**Status:** open
+**Status:** done
 **Milestone:** M3
 **Depends on:** [027]
 **Created:** 2026-12-11
-**Closed:** -
+**Closed:** 2026-12-11
 
 ## Problem
 Nothing builds a release, CI runs only for `main`, contributors do not know where to
@@ -55,3 +55,23 @@ passes.
 - 2026-12-11: owner: `main` keeps its history and goes on from `v2026.12.3`.
 - 2026-12-11: owner: `main` stays GitHub's default branch, so "Use this template" copies
   it; the `README.md` line is the only rule for contributors, with no branch rule.
+- 2026-12-11: `bash -n meta/release.sh` passes. In a scratch clone (`main` from
+  `origin/main`, `develop` from `origin/m3` with the staged diff, version 2026.12.90):
+  `meta/release.sh` passed its `just check`; `main` became `ac1de1e`, "Release
+  2026.12.90", whose one parent is `3a7b418`; `git ls-tree -d main meta` printed
+  nothing; the tag was on `main`; the worktree was gone. A second run stopped on "the
+  tag exists"; with version 2026.12.91 and a commit on `main`, it stopped on "no
+  release". With an active test `Consolidation:` issue on a branch from `develop`, the
+  `milestone.diff` held 2 files with `--base develop` and 15 without it.
+  `grep -n develop README.md .github/workflows/ci.yml` finds 6 lines; `just check`
+  passes.
+- 2026-12-11: fresh read diff: fresh, 4 findings
+- 2026-12-11: fixed Minor "`docs/fresh-read.md` and `consolidation.md` give `main` as the
+  base": the meta rule says `main` there reads as `develop` for meta work; the shipped
+  files stay as they are.
+- 2026-12-11: fixed Minor "`docs/template.md` ties the merge into `develop` to a
+  release": each meta milestone merges into `develop`.
+- 2026-12-11: fixed Minor "the push line and the list of three in the meta rule":
+  reworded.
+- 2026-12-11: fixed Minor "the `target` link points at nothing after `cargo clean`":
+  `mkdir -p target` first.

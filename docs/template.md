@@ -13,17 +13,19 @@ should also have gets a line here, so the owner can take it back.
 
 ## Keeping the template current
 
-The template's own work log is `meta/issues/` (`python3 tools/issues.py --dir meta/issues
-..`): one meta milestone at a time, each on its own branch (`meta/issues/README.md` lists
-them). Do there:
+The template's work happens on the branch `develop`. Its own work log is `meta/issues/`
+there (`python3 tools/issues.py --dir meta/issues ..`): one meta milestone at a time,
+each on its own branch from `develop` (`meta/issues/README.md` lists them). Do there:
 
 - a new Bevy release: upgrade, run `just check` and both phone builds;
 - a new model investigation (`docs/research/models.md`);
 - what the games learned: a pattern or a fix that three games needed belongs here.
 
-A meta milestone that a game would want raises the version (year.month.count) once, in
-its consolidation: the milestone reaches `main` in one merge. The owner tags that merge
-(`git tag v2026.12.3`) and pushes the tag.
+Each meta milestone merges into `develop`. One that changes a file outside `meta/` also
+raises the version (year.month.count) once, in its consolidation; then
+`meta/release.sh` gives `main` a release: `develop`'s files without `meta/`, one commit
+on the last release, tagged with the version. The owner pushes `develop`, `main` and the
+tag. A meta milestone that changes only `meta/` makes no release.
 
 ## Adopting fresh reads in a game made before 2026.12.3
 
