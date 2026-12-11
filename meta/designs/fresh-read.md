@@ -246,7 +246,7 @@ reader reports on. The reader may read any other tracked file for context.
 | pitch 2 | `docs/fresh-read/pitch.md` | `docs/game.md`; `issues/README.md` (Milestones, Milestone goals); the [001] issue file; the issue files that [001] made or edited | Can each milestone be built from this without a guess, and does `docs/game.md` say what the answers say? | after part C writes the docs and the issues, before the approval |
 | intake | `docs/fresh-read/intake.md` | the intake issue file (its goal-clause map); `issues/README.md` (Milestone goals); `docs/game.md`; the issue files that the intake filed or edited, and the others that its map names | Does each goal clause have an issue, and can each issue be done without a guess? | after the map, before the ask step |
 | diff | `docs/fresh-read/diff.md` | `target/fresh-read/<NNN>.issue.md`; `target/fresh-read/<NNN>.diff` | Does the change do the issue, and only the issue, inside the rules? | after `just check` passes and the paths are staged, before the close |
-| consolidation | `docs/fresh-read/consolidation.md` | `target/fresh-read/<NNN>.issue.md`; `<NNN>.diff`; `<NNN>.milestone.diff`; the live docs; the milestone's done issue files | Where do the docs and the code disagree, and does this change add a feature or break an invariant? | after the consolidation's own pass, before the close and the merge |
+| consolidation | `docs/fresh-read/consolidation.md` | `target/fresh-read/<NNN>.issue.md`; `target/fresh-read/<NNN>.diff`; `target/fresh-read/<NNN>.milestone.diff`; the live docs; the milestone's done issue files | Where do the docs and the code disagree, does this change add a feature or break an invariant, and do the milestone's rejections and self-reads hold? | after the consolidation's own pass, before the close and the merge |
 | style | `docs/fresh-read/style.md` | one style doc | How would you make `<subject>` from this doc alone, and where did you have to guess? | after the style doc is written, before the assets go into the game |
 
 Which issue gets which point:
@@ -1056,8 +1056,8 @@ meta [018] to [024] as open; `just check` passes.
         device, network, git-write or `just issue` command. Ask the owner nothing."
     -   Hard rule 1 becomes: "**One issue, one commit.** `just issue start N`; the work,
         with the issue's fresh read at its point (`docs/fresh-read.md`); for a diff read:
-        `just check`, stage explicit paths, `just issue fresh N`, the read, the fixes,
-        stage again; the Notes with the record line; `just issue close N`; `just check`;
+        `just check`, stage explicit paths, `just issue fresh N`, the read with its
+        guard, the fixes, stage again; the Notes with the record line; `just issue close N`; `just check`;
         one commit `[NNN] short summary`. Stage explicit paths, not `git add -A`. No AI
         attribution in a commit (no `Co-Authored-By`, no "generated with"). An issue
         that must stop before it is done (it waits for the owner, the session ends) stays
@@ -1185,9 +1185,11 @@ passes.
     or an owner question; the technical docs follow the code. It does not judge the goal
     or the design.
 2.  **`docs/fresh-read.md`**: the consolidation row.
-3.  **`issues/open/006-consolidation-m1.md`**: a new step 7 after "Docs": "7. The fresh
-    read consolidation (`docs/fresh-read.md`): `just check`, stage, `just issue fresh N`,
-    the read, the fixes." Step 7 becomes 8.
+3.  **`issues/open/006-consolidation-m1.md`**: a new step 7 after "Docs": "7. After
+    steps 1 to 6 and any items of the issue's own: the fresh read consolidation
+    (`docs/fresh-read.md`): `just check`, stage, `just issue fresh N`, the read with its
+    guard, the fixes, stage again; the Notes with the record line." Step 7 becomes 8.
+    Its Verification gets "Notes have a `fresh read consolidation` line".
 4.  **`issues/README.md`**, the consolidation bullet: "bring the docs up to date" gets
     ", then a fresh read of the docs against the code (`docs/fresh-read.md`)".
 

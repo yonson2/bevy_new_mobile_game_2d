@@ -25,8 +25,9 @@ it). Leave the rest to the tool.
   milestone before it.
 - **Every milestone ends with its consolidation.** A pass over what the milestone added:
   remove duplicates, apply the project's patterns, make the code easy to read, measure the
-  performance, bring the docs up to date. It adds no feature. It merges the branch into
-  `main`. M0 is the short case: [001] is its intake and [003] is its close.
+  performance, bring the docs up to date, then a fresh read of the docs against the code
+  (`docs/fresh-read.md`). It adds no feature. It merges the branch into `main`. M0 is
+  the short case: [001] is its intake and [003] is its close.
 - **Closing an issue raises the version** in `Cargo.toml` (and `Cargo.lock`); the phone
   builds read it there. An issue raises the patch. The issue that completes its milestone
   raises the minor and sets the patch to 0. The issue that completes the milestone named

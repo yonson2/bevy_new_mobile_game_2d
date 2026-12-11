@@ -22,6 +22,7 @@ the reader reports on. The reader may read any other tracked file for context.
 | pitch 2 | `docs/fresh-read/pitch.md` | `docs/game.md`; `issues/README.md` (Milestones, Milestone goals); the [001] issue file; the issue files that [001] made or edited | Can each milestone be built from this without a guess, and does `docs/game.md` say what the answers say? | after part C writes the docs and the issues, before the approval |
 | intake | `docs/fresh-read/intake.md` | the intake issue file (its goal-clause map); `issues/README.md` (Milestone goals); `docs/game.md`; the issue files that the intake filed or edited, and the others that its map names | Does each goal clause have an issue, and can each issue be done without a guess? | after the map, before the ask step |
 | diff | `docs/fresh-read/diff.md` | `target/fresh-read/<NNN>.issue.md`; `target/fresh-read/<NNN>.diff` | Does the change do the issue, and only the issue, inside the rules? | after `just check` passes and the paths are staged, before the close |
+| consolidation | `docs/fresh-read/consolidation.md` | `target/fresh-read/<NNN>.issue.md`; `target/fresh-read/<NNN>.diff`; `target/fresh-read/<NNN>.milestone.diff`; the live docs; the milestone's done issue files | Where do the docs and the code disagree, does this change add a feature or break an invariant, and do the milestone's rejections and self-reads hold? | after the consolidation's own pass, before the close and the merge |
 
 Which issue gets which point:
 
