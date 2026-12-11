@@ -8,7 +8,7 @@ Same format and same tool as a game's tracker (`issues/README.md` has the rules)
 A meta issue's fresh read: `python3 tools/issues.py --dir meta/issues fresh N`.
 
 <!-- issues:next -->
-Next ID: 026
+Next ID: 030
 <!-- /issues:next -->
 
 ## Active
@@ -19,6 +19,9 @@ Next ID: 026
 ## Open (priority order)
 
 <!-- issues:open -->
+- [027] M3: Main without meta
+- [028] M3: The release script and the develop branch
+- [029] M3: Consolidation: M3, the release
 <!-- /issues:open -->
 
 ## Milestones
@@ -27,6 +30,7 @@ Next ID: 026
 - [x] M0 Template v1
 - [x] M1 Upkeep
 - [x] M2 Fresh reads
+- [ ] M3 Release branch
 <!-- /issues:milestones -->
 
 ## Milestone goals
@@ -38,3 +42,6 @@ Next ID: 026
 - **M2 Fresh reads:** a fresh reader checks the agent's work at the pitch, each intake, each
   issue, each consolidation and the style docs, and an agent in Claude Code, Codex or omp
   can follow the flow.
+- **M3 Release branch:** the template's work happens on `develop`; `main` holds only
+  releases, without `meta/`, so a game made from the template gets only what makes a
+  game.
