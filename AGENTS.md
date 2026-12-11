@@ -79,8 +79,10 @@ detail goes into `docs/` (`tools/check-docs.py` holds the size limits).
 
 ## Working with the owner
 
-- Ask when a choice is the owner's: the design, the look, the sound, money, the stores.
-  Give options and a recommendation. Decide alone what a senior engineer would decide alone.
+- Ask when a choice is the owner's: the design (what `docs/game.md` says: the pitch, the
+  player, the core loop, the pillars, the scope), the look, the sound, money, the stores.
+  Give options and a recommendation, except for the open questions of [001], which give
+  none. Decide alone what a senior engineer would decide alone.
 - Report what happened: a failed check with its output, a skipped step as skipped, what
   was not verified as not verified.
 - Record each decision of the owner in the issue's Notes with its date.

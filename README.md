@@ -17,7 +17,8 @@ needs and what an agent needs to work alone between your decisions.
    "Use this template" on GitHub does the same. The game starts with one commit and no
    link to the template's history: it owns its copy.
 2. Start your agent in the folder. `AGENTS.md` sends it to issue [001], `Gate: the game`:
-   it interviews you (the pitch, the name, pixel art or not, the platforms, the scope).
+   it asks you open questions first (the pitch, the player, the pillars, the scope), then
+   the concrete choices with options (the name, pixel art or not, the platforms, money).
 3. The agent writes the design and the milestones from your answers, makes the
    repository the game's ([002]), proves the builds and the tools ([003]), and starts the
    first milestone with its intake.

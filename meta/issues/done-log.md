@@ -2,6 +2,7 @@
 
 Every closed issue, newest first. `tools/issues.py` writes this file.
 
+- [017] M2: The interview: open questions first (2026-12-11)
 - [016] M1: Xcode 27: the UIScene life cycle, the default simulator (2026-12-11)
 - [015] M1: Dependency update: crates, Android build, CI actions (2026-12-11)
 - [014] M1: Version rule: an issue raises the patch, a milestone the minor, the release is 1.0.0 (2026-11-11)

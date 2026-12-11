@@ -7,7 +7,7 @@ Same format and same tool as a game's tracker (`issues/README.md` has the rules)
 `python3 tools/issues.py --dir meta/issues <command>`.
 
 <!-- issues:next -->
-Next ID: 017
+Next ID: 025
 <!-- /issues:next -->
 
 ## Active
@@ -18,6 +18,13 @@ Next ID: 017
 ## Open (priority order)
 
 <!-- issues:open -->
+- [018] M2: Fresh reads: the procedure, the diff read, the close check
+- [019] M2: Fresh reads at the pitch
+- [020] M2: The intake read
+- [021] M2: The consolidation read
+- [022] M2: The style read
+- [023] M2: Test run: Claude Code, Codex and omp in scratch clones
+- [024] M2: Consolidation: M2, the release
 <!-- /issues:open -->
 
 ## Milestones
@@ -25,6 +32,7 @@ Next ID: 017
 <!-- issues:milestones -->
 - [x] M0 Template v1
 - [x] M1 Upkeep
+- [ ] M2 Fresh reads
 <!-- /issues:milestones -->
 
 ## Milestone goals
@@ -33,3 +41,6 @@ Next ID: 017
   passes its checks, and starts the interview that turns it into a game.
 - **M1 Upkeep:** the template follows Bevy and the generators, and takes back what the
   games made from it learn.
+- **M2 Fresh reads:** a fresh reader checks the agent's work at the pitch, each intake, each
+  issue, each consolidation and the style docs, and an agent in Claude Code, Codex or omp
+  can follow the flow.
