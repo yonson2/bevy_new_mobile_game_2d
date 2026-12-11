@@ -8,7 +8,7 @@ detail goes into `docs/` (`tools/check-docs.py` holds the size limits).
 ## Start here
 
 If an agent started you as a fresh reader, do not follow these steps. Follow the role file
-that your hand-off names (`docs/fresh-read/<point>.md`). Read files only; read-only
+that your hand-off names (a file under `docs/fresh-read/`). Read files only; read-only
 commands such as `git log` are allowed. Do not read `.env`. Change no file. Run no build,
 test, device, network, git-write or `just issue` command. Ask the owner nothing.
 

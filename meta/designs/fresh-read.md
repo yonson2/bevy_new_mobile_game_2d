@@ -243,7 +243,7 @@ reader reports on. The reader may read any other tracked file for context.
 | Point | Role file | Scope | The question | When |
 |---|---|---|---|---|
 | pitch 1 | `docs/fresh-read/pitch.md` | the [001] issue file | What is missing, unclear or in conflict in the answers to the open questions? | after [001] part A, before part B |
-| pitch 2 | `docs/fresh-read/pitch.md` | `docs/game.md`; `issues/README.md` (Milestones, Milestone goals); the [001] issue file; the new issue files | Can each milestone be built from this without a guess, and does `docs/game.md` say what the answers say? | after part C writes the docs and the issues, before the approval |
+| pitch 2 | `docs/fresh-read/pitch.md` | `docs/game.md`; `issues/README.md` (Milestones, Milestone goals); the [001] issue file; the issue files that [001] made or edited | Can each milestone be built from this without a guess, and does `docs/game.md` say what the answers say? | after part C writes the docs and the issues, before the approval |
 | intake | `docs/fresh-read/intake.md` | the intake issue file (its goal-clause map); `issues/README.md` (Milestone goals); `docs/game.md`; the filed issue files | Does each goal clause have an issue, and can each issue be done without a guess? | after the map, before the ask step |
 | diff | `docs/fresh-read/diff.md` | `target/fresh-read/<NNN>.issue.md`; `target/fresh-read/<NNN>.diff` | Does the change do the issue, and only the issue, inside the rules? | after `just check` passes and the paths are staged, before the close |
 | consolidation | `docs/fresh-read/consolidation.md` | `target/fresh-read/<NNN>.issue.md`; `<NNN>.diff`; `<NNN>.milestone.diff`; the live docs; the milestone's done issue files | Where do the docs and the code disagree, and does this change add a feature or break an invariant? | after the consolidation's own pass, before the close and the merge |
@@ -1051,7 +1051,7 @@ meta [018] to [024] as open; `just check` passes.
 5.  **`AGENTS.md`:**
     -   The first line of "Start here", before the list: "If an agent started you as a
         fresh reader, do not follow these steps. Follow the role file that your hand-off
-        names (`docs/fresh-read/<point>.md`). Read files only; read-only commands such as
+        names (a file under `docs/fresh-read/`). Read files only; read-only commands such as
         `git log` are allowed. Do not read `.env`. Change no file. Run no build, test,
         device, network, git-write or `just issue` command. Ask the owner nothing."
     -   Hard rule 1 becomes: "**One issue, one commit.** `just issue start N`; the work,

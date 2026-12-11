@@ -1,10 +1,10 @@
 # [019] Fresh reads at the pitch
 
-**Status:** open
+**Status:** done
 **Milestone:** M2
 **Depends on:** [018]
 **Created:** 2026-12-11
-**Closed:** -
+**Closed:** 2026-12-11
 
 ## Problem
 [001]'s answers go straight into `docs/game.md` and the milestones. A gap in the answers
@@ -23,4 +23,14 @@ Verification line; `grep -c "docs/fresh-read/pitch.md" docs/fresh-read.md` print
 2; `just check` passes.
 
 ## Notes
--
+- 2026-12-11: fresh read diff: fresh, 5 findings. All fixed, with no re-read (no Blocker,
+  no fix past its finding). The Majors: the hand-off has no slot that names pitch 1 or
+  pitch 2, so `docs/fresh-read/pitch.md` now tells the read from the question; the pitch
+  2 scope missed an issue that [001] edits (M8's intake, its `Depends on` line), so the
+  scope is now the issue files that [001] made or edited. The Minors: the session length
+  against how long the player plays; "the agent settles each finding", and for an owner
+  topic the change is the question to ask; `AGENTS.md`'s guard line said
+  `docs/fresh-read/<point>.md`, which the two pitch points share, so it now says "a file
+  under `docs/fresh-read/`".
+- 2026-12-11: the guard found no change after the read.
+- 2026-12-11: the design's point table and guard line now match these two texts.

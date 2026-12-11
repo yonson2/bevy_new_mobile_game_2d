@@ -27,6 +27,9 @@ the answer is clear.
 4. **The scope of version 1.** The content list (levels, enemies, modes, items), and what
    waits for later.
 
+Then the fresh read pitch 1 (`docs/fresh-read.md`). Ask the findings that are the
+owner's as follow-up questions now.
+
 **B. Concrete choices.** One topic at a time: two or three concrete options and a
 recommendation for each.
 5. **The name and the id.** The name under the icon, and the bundle id
@@ -53,11 +56,14 @@ Then write the result:
   consolidation of the milestone before it: M3's on [011], and M8's intake [012] on the
   last content milestone's consolidation (edit its `Depends on` line). Put the new issues
   in their place in the Open list.
+- Then the fresh read pitch 2 and its fixes. The approval also asks the open owner
+  questions.
 - The owner reads `docs/game.md` and the milestone goals, and approves them.
 
 ## Verification
 `docs/game.md` exists and the owner approved it; each topic above has a dated answer in
-Notes; `just issue check` passes with the new milestones.
+Notes; Notes have a `fresh read pitch 1` line and a `fresh read pitch 2` line;
+`just issue check` passes with the new milestones.
 
 ## Notes
 -

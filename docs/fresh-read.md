@@ -18,6 +18,8 @@ the reader reports on. The reader may read any other tracked file for context.
 
 | Point | Role file | Scope | The question | When |
 |---|---|---|---|---|
+| pitch 1 | `docs/fresh-read/pitch.md` | the [001] issue file | What is missing, unclear or in conflict in the answers to the open questions? | after [001] part A, before part B |
+| pitch 2 | `docs/fresh-read/pitch.md` | `docs/game.md`; `issues/README.md` (Milestones, Milestone goals); the [001] issue file; the issue files that [001] made or edited | Can each milestone be built from this without a guess, and does `docs/game.md` say what the answers say? | after part C writes the docs and the issues, before the approval |
 | diff | `docs/fresh-read/diff.md` | `target/fresh-read/<NNN>.issue.md`; `target/fresh-read/<NNN>.diff` | Does the change do the issue, and only the issue, inside the rules? | after `just check` passes and the paths are staged, before the close |
 
 Which issue gets which point:

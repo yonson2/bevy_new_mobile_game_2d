@@ -19,7 +19,6 @@ Next ID: 025
 ## Open (priority order)
 
 <!-- issues:open -->
-- [019] M2: Fresh reads at the pitch
 - [020] M2: The intake read
 - [021] M2: The consolidation read
 - [022] M2: The style read
